@@ -1,6 +1,7 @@
 # Arquitecturas de software
 
-La **arquitectura de software** es la forma en que se organizan las partes de un sistema y cómo se comunican. Es como el plano de una casa. Un mismo proyecto puede combinar varias.
+La **arquitectura de software** es la forma en que se organizan las partes de un sistema y cómo se comunican. Es como el plano de una casa. Un mismo proyecto puede combinar varias, 
+este repo es uno donde se puede ver cada una de ellas con un proyecto 
 
 ## Índice
 
