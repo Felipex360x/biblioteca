@@ -1,0 +1,30 @@
+{% extends "tareas/base.html" %}
+{# QUÉ ES: la página principal. Muestra la lista de tareas con botones para terminar, editar y borrar. #}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 m-0">Mis tareas</h1>
+  <a href="{% url 'crear' %}" class="btn btn-primary">Nueva tarea</a>
+</div>
+
+{# Una fila por tarea; si no hay ninguna, muestra el mensaje de "Aún no tienes tareas" #}
+<ul class="list-group">
+  {% for tarea in tareas %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        <span class="{% if tarea.terminada %}text-decoration-line-through text-muted{% endif %}">{{ tarea.titulo }}</span>
+        {% if tarea.descripcion %}<div class="small text-muted">{{ tarea.descripcion }}</div>{% endif %}
+      </div>
+      <div class="d-flex gap-1">
+        <form method="post" action="{% url 'alternar' tarea.pk %}" class="m-0">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-outline-success">{% if tarea.terminada %}Reabrir{% else %}Terminar{% endif %}</button>
+        </form>
+        <a href="{% url 'editar' tarea.pk %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+        <a href="{% url 'borrar' tarea.pk %}" class="btn btn-sm btn-outline-danger">Borrar</a>
+      </div>
+    </li>
+  {% empty %}
+    <li class="list-group-item text-muted">Aún no tienes tareas.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

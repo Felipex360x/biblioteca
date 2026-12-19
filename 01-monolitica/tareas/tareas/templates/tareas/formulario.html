@@ -1,0 +1,25 @@
+{% extends "tareas/base.html" %}
+{# QUÉ ES: la página con el formulario, usada tanto para crear como para editar una tarea. #}
+{% block contenido %}
+<h1 class="h3 mb-3">{{ titulo }}</h1>
+<form method="post" class="card card-body">
+  {% csrf_token %}{# candado de seguridad obligatorio en cada formulario #}
+  {{ form.non_field_errors }}
+  <div class="mb-3">
+    <label class="form-label" for="{{ form.titulo.id_for_label }}">Título</label>
+    {{ form.titulo }}{{ form.titulo.errors }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="{{ form.descripcion.id_for_label }}">Descripción</label>
+    {{ form.descripcion }}{{ form.descripcion.errors }}
+  </div>
+  <div class="form-check mb-3">
+    {{ form.terminada }}
+    <label class="form-check-label" for="{{ form.terminada.id_for_label }}">Terminada</label>
+  </div>
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary">Guardar</button>
+    <a href="{% url 'lista' %}" class="btn btn-outline-secondary">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

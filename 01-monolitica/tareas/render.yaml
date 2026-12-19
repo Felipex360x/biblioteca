@@ -1,0 +1,14 @@
+# QUÉ ES: las instrucciones para que Render publique la app automáticamente.
+services:
+  - type: web                 # es un sitio web
+    name: lista-de-tareas     # nombre del servicio en Render
+    runtime: python
+    buildCommand: "./build.sh"                          # cómo se prepara (ver build.sh)
+    startCommand: "gunicorn config.wsgi:application"    # cómo se enciende
+    envVars:                  # ajustes privados que la app lee al arrancar
+      - key: SECRET_KEY
+        generateValue: true   # Render inventa una clave secreta larga
+      - key: DEBUG
+        value: "False"        # en internet no se muestran errores detallados
+      - key: PYTHON_VERSION
+        value: "3.13.0"

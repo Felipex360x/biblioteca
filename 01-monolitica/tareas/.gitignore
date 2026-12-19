@@ -1,0 +1,12 @@
+# Archivos que Git NO debe guardar en el repositorio.
+# Entorno virtual (programas instalados; se recrea con requirements.txt)
+venv/
+# Archivos temporales que genera Python
+__pycache__/
+*.pyc
+# Base de datos local (contiene datos reales de las personas)
+db.sqlite3
+# Estilos recopilados al publicar (se regeneran solos)
+staticfiles/
+# Contraseñas y claves privadas
+.env

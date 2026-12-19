@@ -1,0 +1,20 @@
+{% extends "tareas/base.html" %}
+{# QUÉ ES: la página para iniciar sesión (Django la busca con este nombre exacto). #}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block contenido %}
+<h1 class="h3 mb-3">Iniciar sesión</h1>
+<form method="post" class="card card-body">
+  {% csrf_token %}
+  {% if form.errors %}<div class="alert alert-danger">Usuario o contraseña incorrectos.</div>{% endif %}
+  <div class="mb-3">
+    <label class="form-label" for="id_username">Usuario</label>
+    <input type="text" name="username" id="id_username" class="form-control" autofocus required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="id_password">Contraseña</label>
+    <input type="password" name="password" id="id_password" class="form-control" required>
+  </div>
+  <button class="btn btn-primary">Entrar</button>
+</form>
+<p class="mt-3">¿No tienes cuenta? <a href="{% url 'registro' %}">Regístrate</a></p>
+{% endblock %}

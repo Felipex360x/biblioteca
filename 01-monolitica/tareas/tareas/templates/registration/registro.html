@@ -1,0 +1,19 @@
+{% extends "tareas/base.html" %}
+{# QUÉ ES: la página para crear una cuenta nueva. #}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block contenido %}
+<h1 class="h3 mb-3">Crear cuenta</h1>
+<form method="post" class="card card-body">
+  {% csrf_token %}
+  {% for campo in form %}
+    <div class="mb-3">
+      <label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+      {{ campo }}
+      {% if campo.help_text %}<div class="form-text">{{ campo.help_text|safe }}</div>{% endif %}
+      {{ campo.errors }}
+    </div>
+  {% endfor %}
+  <button class="btn btn-primary">Registrarme</button>
+</form>
+<p class="mt-3">¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a></p>
+{% endblock %}

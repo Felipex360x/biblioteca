@@ -1,0 +1,7 @@
+# Lista de programas externos que necesita el proyecto (se instalan con pip).
+# Django: el framework con el que está hecha la app.
+Django>=5.0,<6.0
+# gunicorn: el servidor que ejecuta la app en internet.
+gunicorn
+# whitenoise: entrega los archivos de estilo (CSS) en internet.
+whitenoise

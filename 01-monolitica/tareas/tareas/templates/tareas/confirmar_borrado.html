@@ -1,0 +1,13 @@
+{% extends "tareas/base.html" %}
+{# QUÉ ES: la pregunta "¿seguro que quieres borrar?" antes de eliminar una tarea. #}
+{% block contenido %}
+<div class="card card-body">
+  <h1 class="h4">¿Borrar la tarea?</h1>
+  <p>«{{ tarea.titulo }}» se eliminará de forma permanente.</p>
+  <form method="post" class="d-flex gap-2">
+    {% csrf_token %}
+    <button class="btn btn-danger">Sí, borrar</button>
+    <a href="{% url 'lista' %}" class="btn btn-outline-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}
